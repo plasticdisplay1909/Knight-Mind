@@ -132,3 +132,5 @@ clean:
 
 # Auto-generated header dependencies
 -include $(LIB_OBJS:.o=.d) $(MAIN_OBJ:.o=.d) $(UNITY_OBJ:.o=.d)
+
+CPPFLAGS += -Iinclude

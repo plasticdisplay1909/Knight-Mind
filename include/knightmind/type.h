@@ -25,7 +25,7 @@
     Score:
         32-bit signed evaluation score
 */
-typedef uint64_t BitBoard;
+typedef uint64_t Bitboard;
 typedef uint64_t Key;
 typedef int32_t Score;
 
@@ -303,9 +303,9 @@ typedef struct {
             Store current square of each player king
             Used to check attacks
     */
-    BitBoard by_type[PIECE_TYPE_NB];
-    BitBoard by_colour[COLOUR_NB];
-    BitBoard occupied;
+    Bitboard by_type[PIECE_TYPE_NB];
+    Bitboard by_colour[COLOUR_NB];
+    Bitboard occupied;
 
     Piece board[SQUARE_NB];
     Square king_sq[COLOUR_NB];
@@ -334,7 +334,7 @@ typedef struct {
 //  =======================================================================================================
 
 // Return all piece of type and colour
-static inline BitBoard pos_pieces(const Position *p, Colour c, PieceType t) {
+static inline Bitboard pos_pieces(const Position *p, Colour c, PieceType t) {
     return p->by_type[t] & p->by_colour[c];
 }
 
@@ -372,11 +372,11 @@ static inline bool score_is_mate(Score s) {
 //  =======================================================================================================
 #ifdef __cplusplus
     static_assert(sizeof(Move) == 2, "Move must be 16 bits");
-    static_assert(sizeof(BitBoard) == 8, "BitBoard must be 64 bits");
+    static_assert(sizeof(Bitboard) == 8, "BitBoard must be 64 bits");
     static_assert(SQUARE_NB == 64, "Board must have 64 squares");
 #else
     _Static_assert(sizeof(Move) == 2, "Move must be 16 bits");
-    _Static_assert(sizeof(BitBoard) == 8, "BitBoard must be 64 bits");
+    _Static_assert(sizeof(Bitboard) == 8, "BitBoard must be 64 bits");
     _Static_assert(SQUARE_NB == 64, "Board must have 64 squares");
 #endif
 
